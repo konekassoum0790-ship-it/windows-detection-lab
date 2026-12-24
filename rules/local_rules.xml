@@ -1,18 +1,18 @@
 <!--
-  Regle de detection personnalisee - Wazuh 4.14
-  A placer dans /var/ossec/etc/rules/local_rules.xml sur le manager.
+  Règle de détection personnalisée - Wazuh 4.14
+  À placer dans /var/ossec/etc/rules/local_rules.xml sur le manager.
 
   Contexte :
-  La regle Wazuh native 92031 ("Discovery activity executed") se declenche
-  au niveau 3 des qu'une commande de reconnaissance est executee (net user,
+  La règle Wazuh native 92031 ("Discovery activity executed") se déclenche
+  au niveau 3 dès qu'une commande de reconnaissance est exécutée (net user,
   net localgroup, whoami...). Au niveau 3, elle se noie dans le bruit des
-  alertes "A process was created" et passe inapercue d'un analyste.
+  alertes "A process was created" et passe inaperçue d'un analyste.
 
-  Un attaquant qui vient de compromettre une machine enchaine en general
-  PLUSIEURS commandes de decouverte en quelques secondes. La regle ci-dessous
-  compte les declenchements de 92031 et leve une alerte de niveau 12 quand il
-  y en a au moins 3 en 15 secondes : on passe d'un signal faible et isole a
-  une alerte visible qui decrit un comportement de reconnaissance.
+  Un attaquant qui vient de compromettre une machine enchaîne en général
+  PLUSIEURS commandes de découverte en quelques secondes. La règle ci-dessous
+  compte les déclenchements de 92031 et lève une alerte de niveau 12 quand il
+  y en a au moins 3 en 15 secondes : on passe d'un signal faible et isolé à
+  une alerte visible qui décrit un comportement de reconnaissance.
 -->
 
 <group name="local,windows,sysmon,">
